@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cartão Postal — K</title>
+    <style>
+      :root {
+        --paper: #fbf6ef;
+        --ink: #2b2b2b;
+        --accent: #c97b6b; /* warm coral */
+        --sage: #6aa58a;
+        --gold: #c79b3a;
+        --muted: #8b7f75;
+        --card-w: 980px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: "Georgia", serif;
+        background: linear-gradient(180deg, #f0ece7, #efeae5);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px;
+      }
+      .post {
+        width: min(var(--card-w), 96vw);
+        background: var(--paper);
+        border-radius: 12px;
+        padding: 26px;
+        box-shadow: 0 18px 50px rgba(20, 18, 16, 0.08);
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 22px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* subtle paper texture */
+      .post:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+          transparent 96%,
+          rgba(0, 0, 0, 0.02) 100%
+        );
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      /* left — message */
+      .message {
+        padding: 6px;
+      }
+      .title {
+        font-size: 28px;
+        margin: 4px 0;
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .lead {
+        margin: 10px 0 18px 0;
+        color: var(--muted);
+      }
+      .excerpt {
+        font-size: 18px;
+        line-height: 1.5;
+        margin: 12px 0;
+        color: var(--ink);
+      }
+
+      /* floral strip */
+      .strip {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+      }
+      .flower-graphic {
+        width: 82px;
+        height: 82px;
+        border-radius: 8px;
+        background: linear-gradient(180deg, #fff, #f7f2ec);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px dashed rgba(0, 0, 0, 0.04);
+      }
+
+      .note {
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 10px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.6),
+          rgba(255, 255, 255, 0.4)
+        );
+        border: 1px solid rgba(0, 0, 0, 0.03);
+        color: #3b302c;
+      }
+
+      /* right — postcard stamp */
+      .stamp {
+        padding: 18px;
+        border-radius: 10px;
+        background: linear-gradient(180deg, #fffaf6, #fff6ee);
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .crown {
+        width: 120px;
+        height: 56px;
+        margin-bottom: 6px;
+      }
+      .initial {
+        font-family: Georgia, serif;
+        font-size: 84px;
+        font-weight: 700;
+        color: var(--accent);
+        margin: 6px 20px 0 0;
+      }
+      .caption {
+        font-size: 13px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .btn-play {
+        margin-top: 10px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      /* falling petals */
+      .petal {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        background: var(--accent);
+        border-radius: 8px;
+        opacity: 0.9;
+        transform: rotate(30deg);
+        pointer-events: none;
+        filter: blur(0.2px);
+      }
+
+      /* responsive */
+      @media (max-width: 880px) {
+        .post {
+          grid-template-columns: 1fr;
+        }
+        .initial {
+          font-size: 64px;
+        }
+        .crown {
+          width: 90px;
+          height: 44px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <article class="post" aria-label="Cartão postal para K — estilo vintage">
+        <section class="message">
+          <h2 class="title">Para Kamila</h2>
+          <p class="lead">
+            Pensado para você, que é meiga, ama margaridas, doces, animais,
+            frango, fini de banana e ama a presença de Jesus.
+          </p>
+
+          <div class="strip" aria-hidden="true">
+            <p>Margarida</p>
+            <div class="flower-graphic" title="Margarida">
+              <svg
+                viewBox="0 0 64 64"
+                width="56"
+                height="56"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g>
+                  <circle cx="32" cy="32" r="8" fill="#ffd86b" />
+                  <g fill="#fff">
+                    <path
+                      d="M32 6c4 3 8 6 8 12s-4 12-8 12-8-6-8-12 4-12 8-12z"
+                    />
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div>
+              <div class="excerpt" id="excerpt">
+                Kakalami <br /><br />
+                Me lembro da primeira vez que você ficou sem graça conversando
+                comigo Foi quando pedir uma foto sua e você falou para olhar no
+                seu instagram, e eu faleu que favoritei todas, e você falou que
+                ficou sem graça. Um dos meus melhores dias foi no dia 6 de Dez,
+                que foi o primeirp dia da minha vida que fiquei com você por
+                muito tem, deu pra conversar, te ver sorrir, primeira vez que
+                comi uma comida sua que foi o bolo entre outras coisas. Foram
+                dias bons, e ruins, por causa das crises de anseidade, mas com
+                oração Deus vem nos ajudando, e espero que ele possa realizar
+                nossas orações.
+                <br />
+                São muitas coisas para colocar aqui, mas saiba que esta pequena
+                lembrança seja sinal do meu carinho e do meu respeito por você.
+              </div>
+              <div class="note" id="note">
+                Clique na margarida ao lado para ler uma frase curta.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="stamp" aria-hidden="false">
+          <!-- crown stamp -->
+          <svg
+            class="crown"
+            viewBox="0 0 200 100"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Coroa dourada"
+          >
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0%" stop-color="#f8e7b6" />
+                <stop offset="100%" stop-color="#c79b3a" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(8,8)">
+              <path
+                d="M8 64 L28 24 L48 56 L68 12 L88 56 L108 24 L128 64 Z"
+                fill="url(#g)"
+                stroke="#b28b2b"
+                stroke-width="2"
+              />
+            </g>
+          </svg>
+
+          <div class="initial" aria-label="Inicial K">K</div>
+          <div class="caption">
+            <br />
+            You're the love of my life
+            <br />
+            <br />
+            ' mirrons '
+          </div>
+
+          <button class="btn-play" id="">
+            <a
+              href="https://www.youtube.com/watch?v=uuZE_IRwLNI&list=RDuuZE_IRwLNI&start_radio=1"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Se confia em mim, clica aqui
+            </a>
+          </button>
+        </aside>
+      </article>
+    </div>
+
+    <script>
+      // Petal generator (decorative)
+      function makePetal() {
+        const p = document.createElement("div");
+        p.className = "petal";
+        const left = Math.random() * 100;
+        const top = Math.random() * 30 - 10;
+        const size = 8 + Math.random() * 14;
+        p.style.left = left + "%";
+        p.style.top = top + "%";
+        p.style.width = size + "px";
+        p.style.height = size * 0.7 + "px";
+        p.style.background =
+          "linear-gradient(180deg, var(--accent), #f7d1c6)".replace(
+            "var(--accent)",
+            '"' +
+              getComputedStyle(document.documentElement).getPropertyValue(
+                "--accent"
+              ) +
+              '"'
+          );
+        document.body.appendChild(p);
+        const dur = 4000 + Math.random() * 4000;
+        p.animate(
+          [
+            { transform: "translateY(0) rotate(0)", opacity: 1 },
+            { transform: "translateY(260px) rotate(600deg)", opacity: 0 },
+          ],
+          { duration: dur, iterations: 1, easing: "linear" }
+        );
+        setTimeout(() => p.remove(), dur + 80);
+      }
+      // spawn petals occasionally
+      setInterval(makePetal, 900);
+
+      // Simple interactions: clicking the flower shows a short line
+      document
+        .querySelector(".flower-graphic")
+        .addEventListener("click", () => {
+          const notes = [
+            "Tu és toda formosa, minha querida; em ti não há defeito - Cânticos 4:7",
+            "Muitas mulheres são exemplares, mas você a todas supera - Provérbios 31:29",
+            "Mais preciosa é do que rubis, e tudo o que podes desejar não se compara a ela. - Provérbios 3:15",
+            "O amor é paciente, o amor é bondoso… tudo sofre, tudo crê, tudo espera, tudo suporta. - 1 Coríntios 13:4-7",
+            "As muitas águas não poderiam apagar o amor, nem os rios afogá-lo. - Cânticos 8:7",
+          ];
+          const t = notes[Math.floor(Math.random() * notes.length)];
+          document.getElementById("note").textContent = t;
+        });
+
+      // Short melodic snippet (few tones) — original, short sequence only
+      document.getElementById("btn-play").addEventListener("click", () => {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const times = [0, 0.16, 0.36, 0.64];
+        const freqs = [440, 520, 620, 880];
+        times.forEach((t, i) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = "sine";
+          o.frequency.value = freqs[i];
+          g.gain.value = 0.0001;
+          o.connect(g);
+          g.connect(ctx.destination);
+          const start = ctx.currentTime + t;
+          g.gain.exponentialRampToValueAtTime(0.08, start + 0.02);
+          o.start(start);
+          o.stop(start + 0.28);
+        });
+      });
+
+      // Accessibility: allow Enter on initial to open same message
+      document.querySelector(".initial").addEventListener("click", () => {
+        document.getElementById("note").textContent = "Minha princesa, sempre.";
+      });
+      document.querySelector(".initial").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          document.querySelector(".initial").click();
+        }
+      });
+    </script>
+  </body>
+</html>
